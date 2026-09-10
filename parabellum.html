@@ -2754,6 +2754,12 @@ function onSearch() {
 
 // ── ACTION SHEET ──
 function handleItemClick(el) {
+  if(multiMode) {
+    // In multi-mode, toggle checkbox instead of opening action
+    const cb = el.querySelector(".item-check");
+    if(cb) { cb.checked = !cb.checked; toggleItemSelect(cb); }
+    return;
+  }
   const id = el.dataset.itemId;
   if(id) openAction(id);
 }
